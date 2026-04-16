@@ -1,0 +1,42 @@
+╔════════════════════════════════════════════════════════════╗
+║         PASCAL-0 LALR(1) Parser - Assignment 3            ║
+╚════════════════════════════════════════════════════════════╝
+
+Parsing input...
+
+Parse successful
+
+✓ Parse successful (0 errors)
+
+╔════════════════════════════════════════════════════════════╗
+║              DERIVATION TREE (Reverse Order)              ║
+╚════════════════════════════════════════════════════════════╝
+
+                2
+                a
+              -
+              b
+            *
+            c
+          :=
+              5
+              a
+            +
+            b
+          :=
+        stmt_list
+          10
+          a
+        :=
+      stmt_list
+    compound_stmt
+        INTEGER
+            c
+          b
+        a
+      var_decl
+    declarations
+  block
+  ReverseTreeDemo
+program
+

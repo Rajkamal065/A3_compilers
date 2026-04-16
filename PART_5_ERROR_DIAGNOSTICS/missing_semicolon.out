@@ -1,0 +1,15 @@
+
+=== PARSE ERROR ===
+Line 4: syntax error, unexpected BEGIN_KW, expecting SEMICOLON
+Current token: 'BEGIN' (type: 260)
+Hint: Check token near 'BEGIN' and surrounding statement delimiters.
+==================
+
+╔════════════════════════════════════════════════════════════╗
+║         PASCAL-0 LALR(1) Parser - Assignment 3            ║
+╚════════════════════════════════════════════════════════════╝
+
+Parsing input...
+
+
+✗ Parse failed with 1 error(s)

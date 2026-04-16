@@ -1,0 +1,6 @@
+PROGRAM ErrUnmatchedParen;
+VAR
+  x : INTEGER;
+BEGIN
+  x := (5 + 2;
+END.

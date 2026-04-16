@@ -1,0 +1,6 @@
+PROGRAM ErrMissingDot;
+VAR
+  x : INTEGER;
+BEGIN
+  x := 5;
+END

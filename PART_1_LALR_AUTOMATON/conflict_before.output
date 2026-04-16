@@ -1,0 +1,728 @@
+State 22 conflicts: 1 shift/reduce
+State 23 conflicts: 10 shift/reduce
+State 24 conflicts: 10 shift/reduce
+State 25 conflicts: 10 shift/reduce
+State 26 conflicts: 10 shift/reduce
+State 27 conflicts: 10 shift/reduce
+State 28 conflicts: 10 shift/reduce
+State 29 conflicts: 10 shift/reduce
+State 30 conflicts: 10 shift/reduce
+State 31 conflicts: 10 shift/reduce
+State 32 conflicts: 10 shift/reduce
+
+
+Grammar
+
+    0 $accept: stmt $end
+
+    1 stmt: IF expr THEN stmt
+    2     | IF expr THEN stmt ELSE stmt
+    3     | ID
+
+    4 expr: expr EQUAL expr
+    5     | expr LT expr
+    6     | expr GT expr
+    7     | expr LE_OP expr
+    8     | expr GE_OP expr
+    9     | expr NE_OP expr
+   10     | expr PLUS expr
+   11     | expr MINUS expr
+   12     | expr STAR expr
+   13     | expr SLASH expr
+   14     | NUMBER
+   15     | ID
+   16     | LPAREN expr RPAREN
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    IF (258) 1 2
+    THEN (259) 1 2
+    ELSE (260) 2
+    ID (261) 3 15
+    PLUS (262) 10
+    MINUS (263) 11
+    STAR (264) 12
+    SLASH (265) 13
+    EQUAL (266) 4
+    LT (267) 5
+    GT (268) 6
+    LE_OP (269) 7
+    GE_OP (270) 8
+    NE_OP (271) 9
+    LPAREN (272) 16
+    RPAREN (273) 16
+    NUMBER (274) 14
+
+
+Nonterminals, with rules where they appear
+
+    $accept (20)
+        on left: 0
+    stmt (21)
+        on left: 1 2 3
+        on right: 0 1 2
+    expr (22)
+        on left: 4 5 6 7 8 9 10 11 12 13 14 15 16
+        on right: 1 2 4 5 6 7 8 9 10 11 12 13 16
+
+
+State 0
+
+    0 $accept: . stmt $end
+
+    IF  shift, and go to state 1
+    ID  shift, and go to state 2
+
+    stmt  go to state 3
+
+
+State 1
+
+    1 stmt: IF . expr THEN stmt
+    2     | IF . expr THEN stmt ELSE stmt
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 7
+
+
+State 2
+
+    3 stmt: ID .
+
+    $default  reduce using rule 3 (stmt)
+
+
+State 3
+
+    0 $accept: stmt . $end
+
+    $end  shift, and go to state 8
+
+
+State 4
+
+   15 expr: ID .
+
+    $default  reduce using rule 15 (expr)
+
+
+State 5
+
+   16 expr: LPAREN . expr RPAREN
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 9
+
+
+State 6
+
+   14 expr: NUMBER .
+
+    $default  reduce using rule 14 (expr)
+
+
+State 7
+
+    1 stmt: IF expr . THEN stmt
+    2     | IF expr . THEN stmt ELSE stmt
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    THEN   shift, and go to state 10
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+
+State 8
+
+    0 $accept: stmt $end .
+
+    $default  accept
+
+
+State 9
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+   16     | LPAREN expr . RPAREN
+
+    PLUS    shift, and go to state 11
+    MINUS   shift, and go to state 12
+    STAR    shift, and go to state 13
+    SLASH   shift, and go to state 14
+    EQUAL   shift, and go to state 15
+    LT      shift, and go to state 16
+    GT      shift, and go to state 17
+    LE_OP   shift, and go to state 18
+    GE_OP   shift, and go to state 19
+    NE_OP   shift, and go to state 20
+    RPAREN  shift, and go to state 21
+
+
+State 10
+
+    1 stmt: IF expr THEN . stmt
+    2     | IF expr THEN . stmt ELSE stmt
+
+    IF  shift, and go to state 1
+    ID  shift, and go to state 2
+
+    stmt  go to state 22
+
+
+State 11
+
+   10 expr: expr PLUS . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 23
+
+
+State 12
+
+   11 expr: expr MINUS . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 24
+
+
+State 13
+
+   12 expr: expr STAR . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 25
+
+
+State 14
+
+   13 expr: expr SLASH . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 26
+
+
+State 15
+
+    4 expr: expr EQUAL . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 27
+
+
+State 16
+
+    5 expr: expr LT . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 28
+
+
+State 17
+
+    6 expr: expr GT . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 29
+
+
+State 18
+
+    7 expr: expr LE_OP . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 30
+
+
+State 19
+
+    8 expr: expr GE_OP . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 31
+
+
+State 20
+
+    9 expr: expr NE_OP . expr
+
+    ID      shift, and go to state 4
+    LPAREN  shift, and go to state 5
+    NUMBER  shift, and go to state 6
+
+    expr  go to state 32
+
+
+State 21
+
+   16 expr: LPAREN expr RPAREN .
+
+    $default  reduce using rule 16 (expr)
+
+
+State 22
+
+    1 stmt: IF expr THEN stmt .
+    2     | IF expr THEN stmt . ELSE stmt
+
+    ELSE  shift, and go to state 33
+
+    ELSE      [reduce using rule 1 (stmt)]
+    $default  reduce using rule 1 (stmt)
+
+
+State 23
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   10     | expr PLUS expr .
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 10 (expr)]
+    MINUS     [reduce using rule 10 (expr)]
+    STAR      [reduce using rule 10 (expr)]
+    SLASH     [reduce using rule 10 (expr)]
+    EQUAL     [reduce using rule 10 (expr)]
+    LT        [reduce using rule 10 (expr)]
+    GT        [reduce using rule 10 (expr)]
+    LE_OP     [reduce using rule 10 (expr)]
+    GE_OP     [reduce using rule 10 (expr)]
+    NE_OP     [reduce using rule 10 (expr)]
+    $default  reduce using rule 10 (expr)
+
+
+State 24
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   11     | expr MINUS expr .
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 11 (expr)]
+    MINUS     [reduce using rule 11 (expr)]
+    STAR      [reduce using rule 11 (expr)]
+    SLASH     [reduce using rule 11 (expr)]
+    EQUAL     [reduce using rule 11 (expr)]
+    LT        [reduce using rule 11 (expr)]
+    GT        [reduce using rule 11 (expr)]
+    LE_OP     [reduce using rule 11 (expr)]
+    GE_OP     [reduce using rule 11 (expr)]
+    NE_OP     [reduce using rule 11 (expr)]
+    $default  reduce using rule 11 (expr)
+
+
+State 25
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   12     | expr STAR expr .
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 12 (expr)]
+    MINUS     [reduce using rule 12 (expr)]
+    STAR      [reduce using rule 12 (expr)]
+    SLASH     [reduce using rule 12 (expr)]
+    EQUAL     [reduce using rule 12 (expr)]
+    LT        [reduce using rule 12 (expr)]
+    GT        [reduce using rule 12 (expr)]
+    LE_OP     [reduce using rule 12 (expr)]
+    GE_OP     [reduce using rule 12 (expr)]
+    NE_OP     [reduce using rule 12 (expr)]
+    $default  reduce using rule 12 (expr)
+
+
+State 26
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+   13     | expr SLASH expr .
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 13 (expr)]
+    MINUS     [reduce using rule 13 (expr)]
+    STAR      [reduce using rule 13 (expr)]
+    SLASH     [reduce using rule 13 (expr)]
+    EQUAL     [reduce using rule 13 (expr)]
+    LT        [reduce using rule 13 (expr)]
+    GT        [reduce using rule 13 (expr)]
+    LE_OP     [reduce using rule 13 (expr)]
+    GE_OP     [reduce using rule 13 (expr)]
+    NE_OP     [reduce using rule 13 (expr)]
+    $default  reduce using rule 13 (expr)
+
+
+State 27
+
+    4 expr: expr . EQUAL expr
+    4     | expr EQUAL expr .
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 4 (expr)]
+    MINUS     [reduce using rule 4 (expr)]
+    STAR      [reduce using rule 4 (expr)]
+    SLASH     [reduce using rule 4 (expr)]
+    EQUAL     [reduce using rule 4 (expr)]
+    LT        [reduce using rule 4 (expr)]
+    GT        [reduce using rule 4 (expr)]
+    LE_OP     [reduce using rule 4 (expr)]
+    GE_OP     [reduce using rule 4 (expr)]
+    NE_OP     [reduce using rule 4 (expr)]
+    $default  reduce using rule 4 (expr)
+
+
+State 28
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    5     | expr LT expr .
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 5 (expr)]
+    MINUS     [reduce using rule 5 (expr)]
+    STAR      [reduce using rule 5 (expr)]
+    SLASH     [reduce using rule 5 (expr)]
+    EQUAL     [reduce using rule 5 (expr)]
+    LT        [reduce using rule 5 (expr)]
+    GT        [reduce using rule 5 (expr)]
+    LE_OP     [reduce using rule 5 (expr)]
+    GE_OP     [reduce using rule 5 (expr)]
+    NE_OP     [reduce using rule 5 (expr)]
+    $default  reduce using rule 5 (expr)
+
+
+State 29
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    6     | expr GT expr .
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 6 (expr)]
+    MINUS     [reduce using rule 6 (expr)]
+    STAR      [reduce using rule 6 (expr)]
+    SLASH     [reduce using rule 6 (expr)]
+    EQUAL     [reduce using rule 6 (expr)]
+    LT        [reduce using rule 6 (expr)]
+    GT        [reduce using rule 6 (expr)]
+    LE_OP     [reduce using rule 6 (expr)]
+    GE_OP     [reduce using rule 6 (expr)]
+    NE_OP     [reduce using rule 6 (expr)]
+    $default  reduce using rule 6 (expr)
+
+
+State 30
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    7     | expr LE_OP expr .
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 7 (expr)]
+    MINUS     [reduce using rule 7 (expr)]
+    STAR      [reduce using rule 7 (expr)]
+    SLASH     [reduce using rule 7 (expr)]
+    EQUAL     [reduce using rule 7 (expr)]
+    LT        [reduce using rule 7 (expr)]
+    GT        [reduce using rule 7 (expr)]
+    LE_OP     [reduce using rule 7 (expr)]
+    GE_OP     [reduce using rule 7 (expr)]
+    NE_OP     [reduce using rule 7 (expr)]
+    $default  reduce using rule 7 (expr)
+
+
+State 31
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    8     | expr GE_OP expr .
+    9     | expr . NE_OP expr
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 8 (expr)]
+    MINUS     [reduce using rule 8 (expr)]
+    STAR      [reduce using rule 8 (expr)]
+    SLASH     [reduce using rule 8 (expr)]
+    EQUAL     [reduce using rule 8 (expr)]
+    LT        [reduce using rule 8 (expr)]
+    GT        [reduce using rule 8 (expr)]
+    LE_OP     [reduce using rule 8 (expr)]
+    GE_OP     [reduce using rule 8 (expr)]
+    NE_OP     [reduce using rule 8 (expr)]
+    $default  reduce using rule 8 (expr)
+
+
+State 32
+
+    4 expr: expr . EQUAL expr
+    5     | expr . LT expr
+    6     | expr . GT expr
+    7     | expr . LE_OP expr
+    8     | expr . GE_OP expr
+    9     | expr . NE_OP expr
+    9     | expr NE_OP expr .
+   10     | expr . PLUS expr
+   11     | expr . MINUS expr
+   12     | expr . STAR expr
+   13     | expr . SLASH expr
+
+    PLUS   shift, and go to state 11
+    MINUS  shift, and go to state 12
+    STAR   shift, and go to state 13
+    SLASH  shift, and go to state 14
+    EQUAL  shift, and go to state 15
+    LT     shift, and go to state 16
+    GT     shift, and go to state 17
+    LE_OP  shift, and go to state 18
+    GE_OP  shift, and go to state 19
+    NE_OP  shift, and go to state 20
+
+    PLUS      [reduce using rule 9 (expr)]
+    MINUS     [reduce using rule 9 (expr)]
+    STAR      [reduce using rule 9 (expr)]
+    SLASH     [reduce using rule 9 (expr)]
+    EQUAL     [reduce using rule 9 (expr)]
+    LT        [reduce using rule 9 (expr)]
+    GT        [reduce using rule 9 (expr)]
+    LE_OP     [reduce using rule 9 (expr)]
+    GE_OP     [reduce using rule 9 (expr)]
+    NE_OP     [reduce using rule 9 (expr)]
+    $default  reduce using rule 9 (expr)
+
+
+State 33
+
+    2 stmt: IF expr THEN stmt ELSE . stmt
+
+    IF  shift, and go to state 1
+    ID  shift, and go to state 2
+
+    stmt  go to state 34
+
+
+State 34
+
+    2 stmt: IF expr THEN stmt ELSE stmt .
+
+    $default  reduce using rule 2 (stmt)

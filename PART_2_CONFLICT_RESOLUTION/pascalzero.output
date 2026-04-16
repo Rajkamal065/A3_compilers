@@ -1,0 +1,931 @@
+Nonterminals useless in grammar
+
+    rel_expr
+    term
+    factor
+
+
+Rules useless in grammar
+
+   31 rel_expr: expr
+
+   32 term: expr
+
+   33 factor: expr
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: PROGRAM IDENTIFIER SEMICOLON block DOT
+
+    2 block: declarations compound_stmt
+
+    3 declarations: %empty
+    4             | VAR var_decl_list
+
+    5 var_decl_list: var_decl
+    6              | var_decl var_decl_list
+
+    7 var_decl: id_list COLON IDENTIFIER SEMICOLON
+
+    8 id_list: IDENTIFIER
+    9        | IDENTIFIER COMMA id_list
+
+   10 compound_stmt: BEGIN_KW stmt_list END_KW
+
+   11 stmt_list: stmt
+   12          | stmt SEMICOLON stmt_list
+
+   13 stmt: IDENTIFIER ASSIGN expr
+   14     | IF expr THEN stmt
+   15     | IF expr THEN stmt ELSE stmt
+   16     | WHILE expr DO stmt
+   17     | compound_stmt
+
+   18 expr: expr EQUAL expr
+   19     | expr LE_OP expr
+   20     | expr GE_OP expr
+   21     | expr NE_OP expr
+   22     | expr LT expr
+   23     | expr GT expr
+   24     | expr PLUS expr
+   25     | expr MINUS expr
+   26     | expr STAR expr
+   27     | expr SLASH expr
+   28     | I_CONSTANT
+   29     | IDENTIFIER
+   30     | LPAREN expr RPAREN
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    PROGRAM <sval> (258) 1
+    VAR <sval> (259) 4
+    BEGIN_KW <sval> (260) 10
+    END_KW <sval> (261) 10
+    IF <sval> (262) 14 15
+    THEN <sval> (263) 14 15
+    ELSE <sval> (264) 15
+    WHILE <sval> (265) 16
+    DO <sval> (266) 16
+    IDENTIFIER <sval> (267) 1 7 8 9 13 29
+    I_CONSTANT <sval> (268) 28
+    ASSIGN <sval> (269) 13
+    LE_OP <sval> (270) 19
+    GE_OP <sval> (271) 20
+    NE_OP <sval> (272) 21
+    PLUS <sval> (273) 24
+    MINUS <sval> (274) 25
+    STAR <sval> (275) 26
+    SLASH <sval> (276) 27
+    EQUAL <sval> (277) 18
+    LT <sval> (278) 22
+    GT <sval> (279) 23
+    SEMICOLON <sval> (280) 1 7 12
+    COLON <sval> (281) 7
+    COMMA <sval> (282) 9
+    DOT <sval> (283) 1
+    LPAREN <sval> (284) 30
+    RPAREN <sval> (285) 30
+    LOWER_THAN_ELSE (286)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (32)
+        on left: 0
+    program <node> (33)
+        on left: 1
+        on right: 0
+    block <node> (34)
+        on left: 2
+        on right: 1
+    declarations <node> (35)
+        on left: 3 4
+        on right: 2
+    var_decl_list <node> (36)
+        on left: 5 6
+        on right: 4 6
+    var_decl <node> (37)
+        on left: 7
+        on right: 5 6
+    id_list <node> (38)
+        on left: 8 9
+        on right: 7 9
+    compound_stmt <node> (39)
+        on left: 10
+        on right: 2 17
+    stmt_list <node> (40)
+        on left: 11 12
+        on right: 10 12
+    stmt <node> (41)
+        on left: 13 14 15 16 17
+        on right: 11 12 14 15 16
+    expr <node> (42)
+        on left: 18 19 20 21 22 23 24 25 26 27 28 29 30
+        on right: 13 14 15 16 18 19 20 21 22 23 24 25 26 27 30
+
+
+State 0
+
+    0 $accept: . program $end
+
+    PROGRAM  shift, and go to state 1
+
+    program  go to state 2
+
+
+State 1
+
+    1 program: PROGRAM . IDENTIFIER SEMICOLON block DOT
+
+    IDENTIFIER  shift, and go to state 3
+
+
+State 2
+
+    0 $accept: program . $end
+
+    $end  shift, and go to state 4
+
+
+State 3
+
+    1 program: PROGRAM IDENTIFIER . SEMICOLON block DOT
+
+    SEMICOLON  shift, and go to state 5
+
+
+State 4
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+State 5
+
+    1 program: PROGRAM IDENTIFIER SEMICOLON . block DOT
+
+    VAR  shift, and go to state 6
+
+    $default  reduce using rule 3 (declarations)
+
+    block         go to state 7
+    declarations  go to state 8
+
+
+State 6
+
+    4 declarations: VAR . var_decl_list
+
+    IDENTIFIER  shift, and go to state 9
+
+    var_decl_list  go to state 10
+    var_decl       go to state 11
+    id_list        go to state 12
+
+
+State 7
+
+    1 program: PROGRAM IDENTIFIER SEMICOLON block . DOT
+
+    DOT  shift, and go to state 13
+
+
+State 8
+
+    2 block: declarations . compound_stmt
+
+    BEGIN_KW  shift, and go to state 14
+
+    compound_stmt  go to state 15
+
+
+State 9
+
+    8 id_list: IDENTIFIER .
+    9        | IDENTIFIER . COMMA id_list
+
+    COMMA  shift, and go to state 16
+
+    $default  reduce using rule 8 (id_list)
+
+
+State 10
+
+    4 declarations: VAR var_decl_list .
+
+    $default  reduce using rule 4 (declarations)
+
+
+State 11
+
+    5 var_decl_list: var_decl .
+    6              | var_decl . var_decl_list
+
+    IDENTIFIER  shift, and go to state 9
+
+    $default  reduce using rule 5 (var_decl_list)
+
+    var_decl_list  go to state 17
+    var_decl       go to state 11
+    id_list        go to state 12
+
+
+State 12
+
+    7 var_decl: id_list . COLON IDENTIFIER SEMICOLON
+
+    COLON  shift, and go to state 18
+
+
+State 13
+
+    1 program: PROGRAM IDENTIFIER SEMICOLON block DOT .
+
+    $default  reduce using rule 1 (program)
+
+
+State 14
+
+   10 compound_stmt: BEGIN_KW . stmt_list END_KW
+
+    BEGIN_KW    shift, and go to state 14
+    IF          shift, and go to state 19
+    WHILE       shift, and go to state 20
+    IDENTIFIER  shift, and go to state 21
+
+    compound_stmt  go to state 22
+    stmt_list      go to state 23
+    stmt           go to state 24
+
+
+State 15
+
+    2 block: declarations compound_stmt .
+
+    $default  reduce using rule 2 (block)
+
+
+State 16
+
+    9 id_list: IDENTIFIER COMMA . id_list
+
+    IDENTIFIER  shift, and go to state 9
+
+    id_list  go to state 25
+
+
+State 17
+
+    6 var_decl_list: var_decl var_decl_list .
+
+    $default  reduce using rule 6 (var_decl_list)
+
+
+State 18
+
+    7 var_decl: id_list COLON . IDENTIFIER SEMICOLON
+
+    IDENTIFIER  shift, and go to state 26
+
+
+State 19
+
+   14 stmt: IF . expr THEN stmt
+   15     | IF . expr THEN stmt ELSE stmt
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 30
+
+
+State 20
+
+   16 stmt: WHILE . expr DO stmt
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 31
+
+
+State 21
+
+   13 stmt: IDENTIFIER . ASSIGN expr
+
+    ASSIGN  shift, and go to state 32
+
+
+State 22
+
+   17 stmt: compound_stmt .
+
+    $default  reduce using rule 17 (stmt)
+
+
+State 23
+
+   10 compound_stmt: BEGIN_KW stmt_list . END_KW
+
+    END_KW  shift, and go to state 33
+
+
+State 24
+
+   11 stmt_list: stmt .
+   12          | stmt . SEMICOLON stmt_list
+
+    SEMICOLON  shift, and go to state 34
+
+    $default  reduce using rule 11 (stmt_list)
+
+
+State 25
+
+    9 id_list: IDENTIFIER COMMA id_list .
+
+    $default  reduce using rule 9 (id_list)
+
+
+State 26
+
+    7 var_decl: id_list COLON IDENTIFIER . SEMICOLON
+
+    SEMICOLON  shift, and go to state 35
+
+
+State 27
+
+   29 expr: IDENTIFIER .
+
+    $default  reduce using rule 29 (expr)
+
+
+State 28
+
+   28 expr: I_CONSTANT .
+
+    $default  reduce using rule 28 (expr)
+
+
+State 29
+
+   30 expr: LPAREN . expr RPAREN
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 36
+
+
+State 30
+
+   14 stmt: IF expr . THEN stmt
+   15     | IF expr . THEN stmt ELSE stmt
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    THEN   shift, and go to state 37
+    LE_OP  shift, and go to state 38
+    GE_OP  shift, and go to state 39
+    NE_OP  shift, and go to state 40
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+    EQUAL  shift, and go to state 45
+    LT     shift, and go to state 46
+    GT     shift, and go to state 47
+
+
+State 31
+
+   16 stmt: WHILE expr . DO stmt
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    DO     shift, and go to state 48
+    LE_OP  shift, and go to state 38
+    GE_OP  shift, and go to state 39
+    NE_OP  shift, and go to state 40
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+    EQUAL  shift, and go to state 45
+    LT     shift, and go to state 46
+    GT     shift, and go to state 47
+
+
+State 32
+
+   13 stmt: IDENTIFIER ASSIGN . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 49
+
+
+State 33
+
+   10 compound_stmt: BEGIN_KW stmt_list END_KW .
+
+    $default  reduce using rule 10 (compound_stmt)
+
+
+State 34
+
+   12 stmt_list: stmt SEMICOLON . stmt_list
+
+    BEGIN_KW    shift, and go to state 14
+    IF          shift, and go to state 19
+    WHILE       shift, and go to state 20
+    IDENTIFIER  shift, and go to state 21
+
+    compound_stmt  go to state 22
+    stmt_list      go to state 50
+    stmt           go to state 24
+
+
+State 35
+
+    7 var_decl: id_list COLON IDENTIFIER SEMICOLON .
+
+    $default  reduce using rule 7 (var_decl)
+
+
+State 36
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+   30     | LPAREN expr . RPAREN
+
+    LE_OP   shift, and go to state 38
+    GE_OP   shift, and go to state 39
+    NE_OP   shift, and go to state 40
+    PLUS    shift, and go to state 41
+    MINUS   shift, and go to state 42
+    STAR    shift, and go to state 43
+    SLASH   shift, and go to state 44
+    EQUAL   shift, and go to state 45
+    LT      shift, and go to state 46
+    GT      shift, and go to state 47
+    RPAREN  shift, and go to state 51
+
+
+State 37
+
+   14 stmt: IF expr THEN . stmt
+   15     | IF expr THEN . stmt ELSE stmt
+
+    BEGIN_KW    shift, and go to state 14
+    IF          shift, and go to state 19
+    WHILE       shift, and go to state 20
+    IDENTIFIER  shift, and go to state 21
+
+    compound_stmt  go to state 22
+    stmt           go to state 52
+
+
+State 38
+
+   19 expr: expr LE_OP . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 53
+
+
+State 39
+
+   20 expr: expr GE_OP . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 54
+
+
+State 40
+
+   21 expr: expr NE_OP . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 55
+
+
+State 41
+
+   24 expr: expr PLUS . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 56
+
+
+State 42
+
+   25 expr: expr MINUS . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 57
+
+
+State 43
+
+   26 expr: expr STAR . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 58
+
+
+State 44
+
+   27 expr: expr SLASH . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 59
+
+
+State 45
+
+   18 expr: expr EQUAL . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 60
+
+
+State 46
+
+   22 expr: expr LT . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 61
+
+
+State 47
+
+   23 expr: expr GT . expr
+
+    IDENTIFIER  shift, and go to state 27
+    I_CONSTANT  shift, and go to state 28
+    LPAREN      shift, and go to state 29
+
+    expr  go to state 62
+
+
+State 48
+
+   16 stmt: WHILE expr DO . stmt
+
+    BEGIN_KW    shift, and go to state 14
+    IF          shift, and go to state 19
+    WHILE       shift, and go to state 20
+    IDENTIFIER  shift, and go to state 21
+
+    compound_stmt  go to state 22
+    stmt           go to state 63
+
+
+State 49
+
+   13 stmt: IDENTIFIER ASSIGN expr .
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    LE_OP  shift, and go to state 38
+    GE_OP  shift, and go to state 39
+    NE_OP  shift, and go to state 40
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+    EQUAL  shift, and go to state 45
+    LT     shift, and go to state 46
+    GT     shift, and go to state 47
+
+    $default  reduce using rule 13 (stmt)
+
+
+State 50
+
+   12 stmt_list: stmt SEMICOLON stmt_list .
+
+    $default  reduce using rule 12 (stmt_list)
+
+
+State 51
+
+   30 expr: LPAREN expr RPAREN .
+
+    $default  reduce using rule 30 (expr)
+
+
+State 52
+
+   14 stmt: IF expr THEN stmt .
+   15     | IF expr THEN stmt . ELSE stmt
+
+    ELSE  shift, and go to state 64
+
+    $default  reduce using rule 14 (stmt)
+
+
+State 53
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   19     | expr LE_OP expr .
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 19 (expr)
+
+
+State 54
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   20     | expr GE_OP expr .
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 20 (expr)
+
+
+State 55
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   21     | expr NE_OP expr .
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 21 (expr)
+
+
+State 56
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   24     | expr PLUS expr .
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 24 (expr)
+
+
+State 57
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   25     | expr MINUS expr .
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 25 (expr)
+
+
+State 58
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   26     | expr STAR expr .
+   27     | expr . SLASH expr
+
+    $default  reduce using rule 26 (expr)
+
+
+State 59
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+   27     | expr SLASH expr .
+
+    $default  reduce using rule 27 (expr)
+
+
+State 60
+
+   18 expr: expr . EQUAL expr
+   18     | expr EQUAL expr .
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 18 (expr)
+
+
+State 61
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   22     | expr LT expr .
+   23     | expr . GT expr
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 22 (expr)
+
+
+State 62
+
+   18 expr: expr . EQUAL expr
+   19     | expr . LE_OP expr
+   20     | expr . GE_OP expr
+   21     | expr . NE_OP expr
+   22     | expr . LT expr
+   23     | expr . GT expr
+   23     | expr GT expr .
+   24     | expr . PLUS expr
+   25     | expr . MINUS expr
+   26     | expr . STAR expr
+   27     | expr . SLASH expr
+
+    PLUS   shift, and go to state 41
+    MINUS  shift, and go to state 42
+    STAR   shift, and go to state 43
+    SLASH  shift, and go to state 44
+
+    $default  reduce using rule 23 (expr)
+
+
+State 63
+
+   16 stmt: WHILE expr DO stmt .
+
+    $default  reduce using rule 16 (stmt)
+
+
+State 64
+
+   15 stmt: IF expr THEN stmt ELSE . stmt
+
+    BEGIN_KW    shift, and go to state 14
+    IF          shift, and go to state 19
+    WHILE       shift, and go to state 20
+    IDENTIFIER  shift, and go to state 21
+
+    compound_stmt  go to state 22
+    stmt           go to state 65
+
+
+State 65
+
+   15 stmt: IF expr THEN stmt ELSE stmt .
+
+    $default  reduce using rule 15 (stmt)

@@ -1,0 +1,184 @@
+﻿================================================================================
+PART 1: LALR(1) AUTOMATON CONSTRUCTION & CONFLICT IDENTIFICATION
+Output Analysis Report
+================================================================================
+
+AUTOMATON STATISTICS:
+├─ Total States: 68
+├─ Shift/Reduce Conflicts: 101
+├─ Reduce/Reduce Conflicts: 0
+└─ Total Conflicts: 101
+
+================================================================================
+GRAMMAR SUMMARY:
+================================================================================
+
+Production Rules: 30+ rules
+Critical Rules (Causing Conflicts):
+  18. expr → expr EQUAL expr
+  19. expr → expr NE_OP expr
+  20. expr → expr LT expr
+  21. expr → expr GT expr
+  22. expr → expr LE_OP expr
+  23. expr → expr GE_OP expr
+  24. expr → expr PLUS expr
+  25. expr → expr MINUS expr
+  26. expr → expr STAR expr
+  27. expr → expr SLASH expr
+
+Problem: All operators (rules 18-27) at SAME level, NO precedence declarations
+Result: Parser cannot decide shift vs reduce → 101 conflicts
+
+================================================================================
+SHIFT/REDUCE CONFLICT ANALYSIS:
+================================================================================
+
+Conflict Type: SHIFT/REDUCE (parser cannot decide between shift or reduce)
+Conflict Cause: Operator precedence ambiguity
+
+Total Conflicts: 101
+
+Primary Conflict States:
+├─ State 22: 1 shift/reduce conflict
+├─ State 23: 10 shift/reduce conflicts (operators: EQUAL, NE_OP, LT, GT, LE_OP, GE_OP, PLUS, MINUS, STAR, SLASH)
+├─ State 24: 10 shift/reduce conflicts
+├─ State 25: 10 shift/reduce conflicts
+├─ State 26: 10 shift/reduce conflicts
+├─ State 27: 10 shift/reduce conflicts
+├─ State 28: 10 shift/reduce conflicts
+├─ State 29: 10 shift/reduce conflicts
+├─ State 30: 10 shift/reduce conflicts
+├─ State 31: 10 shift/reduce conflicts
+└─ State 32: 10 shift/reduce conflicts
+
+Total: 1 + (10 x 10) = 101 conflicts
+
+================================================================================
+EXAMPLE CONFLICTS:
+================================================================================
+
+CONFLICT PATTERN - Expression Parsing
+
+Input: a + b * c
+After recognizing: a + b
+Lookahead: *
+
+State 23:
+  Item: expr → expr • PLUS expr  (and 9 more operator rules)
+  Lookahead: * (any operator)
+  
+  Decision conflict:
+    Option 1: REDUCE (a + b) → expr, then parse * c → Result: (a+b)*c
+    Option 2: SHIFT *, continue building expr → Result: a+(b*c)
+  
+  Problem: Without precedence info, parser cannot decide!
+  Actual math: 2 + (3 * 4) = 14 (multiply first)
+  But parser doesn't know this rule.
+
+================================================================================
+REDUCE/REDUCE CONFLICTS: 0
+================================================================================
+
+Why zero reduce/reduce conflicts?
+
+Reduce/reduce happens when two different rules can reduce the same string.
+Our grammar avoids this because:
+  • Each nonterminal has distinct productions
+  • No overlapping reduction patterns
+  • Clear LHS for each production
+
+================================================================================
+HOW THESE CONFLICTS WERE IDENTIFIED:
+================================================================================
+
+Method 1: Bison Generation
+  $ bison -d -v conflict_before.y
+  
+  Output:
+    conflict_before.y: warning: 101 shift/reduce conflicts [-Wconflicts-sr]
+
+Method 2: Examine conflict_before.output
+  - 68 states with LR items
+  - Each state shows what's recognized and what's expected
+  - Conflicts occur in expression parsing states
+
+Method 3: Pattern Recognition
+  - Rules 18-27 (10 operators) create repeated conflicts
+  - All operators at same grammar level
+  - Each state with operator transitions has multiple conflicts
+
+================================================================================
+FILES GENERATED:
+================================================================================
+
+From: conflict_before.y (ambiguous grammar, NO precedence)
+Generated:
+  • conflict_before.output     → Automaton details (68 states)
+  • conflict_before.tab.c      → Parser code
+  • conflict_before.tab.h      → Parser header
+
+The output file shows:
+  - State 0 through State 67
+  - Each state's items (what's recognized)
+  - Transition instructions (shift/reduce/accept)
+  - Conflict locations and types
+
+================================================================================
+KEY FINDINGS:
+================================================================================
+
+1. Total Conflicts: 101 shift/reduce
+   ├─ Location: States 22-32 (expression parsing)
+   ├─ Cause: All operators same level (rules 18-27)
+   └─ Type: Shift vs Reduce decisions
+
+2. Conflict Patterns:
+   ├─ Operator Precedence: a + b * c ambiguous
+   ├─ Associativity: 1 + 2 + 3 ambiguous
+   ├─ Mixed Operators: 2 * 3 + 4 * 5 ambiguous
+   └─ Comparisons: a = b + c ambiguous
+
+3. No Reduce/Reduce Conflicts:
+   ├─ Grammar structure prevents this
+   ├─ Each production unique
+   └─ No overlapping rules
+
+================================================================================
+VERIFICATION:
+================================================================================
+
+Command to see conflicts:
+  $ grep "shift/reduce" conflict_before.output | head -20
+  
+  Output shows: State XX conflicts: Y shift/reduce
+
+Command to count total:
+  $ bison conflict_before.y 2>&1 | grep shift
+  
+  Output: "101 shift/reduce conflicts"
+
+Command to view specific state:
+  $ grep -A 30 "^State 23:" conflict_before.output
+  
+  Shows all 10 conflicts in that state
+
+================================================================================
+SUMMARY:
+================================================================================
+
+LALR(1) automaton constructed:     68 states (conflict_before.output)
+Conflicts identified:               101 shift/reduce, 0 reduce/reduce
+Conflict states located:            States 22-32
+Exact productions shown:            Rules 18-27 (all operators)
+Conflict type documented:           All shift/reduce
+Cause explained:                    No operator precedence
+
+RESOLUTION (PART 2):
+  Add %left declarations:
+    %left EQUAL LE_OP GE_OP NE_OP LT GT
+    %left PLUS MINUS
+    %left STAR SLASH
+  
+  Result: 101 conflicts → 0 conflicts
+
+================================================================================

@@ -1,0 +1,8 @@
+PROGRAM AdditionalInfoDemo;
+VAR
+  x, y, z : INTEGER;
+BEGIN
+  x := 3;
+  y := x + 7;
+  z := (x + y) * (y - 1)
+END.

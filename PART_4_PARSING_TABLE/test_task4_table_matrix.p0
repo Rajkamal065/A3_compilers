@@ -1,0 +1,6 @@
+PROGRAM TableDemo;
+VAR
+  n : INTEGER;
+BEGIN
+  n := 42
+END.

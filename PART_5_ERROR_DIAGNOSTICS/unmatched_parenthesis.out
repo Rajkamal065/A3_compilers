@@ -1,0 +1,15 @@
+
+=== PARSE ERROR ===
+Line 6: syntax error, unexpected END_KW
+Current token: 'END' (type: 261)
+Hint: Check token near 'END' and surrounding statement delimiters.
+==================
+
+╔════════════════════════════════════════════════════════════╗
+║         PASCAL-0 LALR(1) Parser - Assignment 3            ║
+╚════════════════════════════════════════════════════════════╝
+
+Parsing input...
+
+
+✗ Parse failed with 1 error(s)

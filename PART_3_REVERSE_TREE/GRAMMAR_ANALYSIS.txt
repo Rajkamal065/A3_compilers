@@ -1,0 +1,269 @@
+﻿================================================================================
+PART 3: REVERSE DERIVATION TREE - GRAMMAR ANALYSIS
+================================================================================
+
+AST CONSTRUCTION FROM GRAMMAR
+
+The reverse derivation tree is built during parsing by creating Abstract Syntax
+Tree (AST) nodes for each grammar rule. This analysis document explains how
+each grammar rule maps to tree nodes.
+
+GRAMMAR RULES AND THEIR AST REPRESENTATIONS:
+
+Rule 0: $accept -> program $end
+  AST: Root node - represents successful parse
+  Action: Return parseTree (global variable)
+
+Rule 1: program -> PROGRAM IDENTIFIER SEMICOLON block DOT
+  AST: Node("program", block_node)
+  Captures: Program name and its block structure
+  Children: 1 (the block)
+
+Rule 2: block -> declarations compound_stmt
+  AST: Node("block", [declarations_node, compound_stmt_node])
+  Captures: Variable declarations followed by statements
+  Children: 2 (declarations + compound_stmt)
+
+Rule 3: declarations -> epsilon
+  AST: NULL (empty productions create no node)
+  Represents: No variable declarations present
+
+Rule 4: declarations -> VAR var_decl_list
+  AST: Node("var_decl", var_decl_list_node)
+  Captures: Variable declaration section
+  Children: 1 (var_decl_list)
+
+Rule 5: var_decl_list -> var_decl
+  AST: Return var_decl node directly
+  Captures: Single variable declaration
+  Children: 1
+
+Rule 6: var_decl_list -> var_decl var_decl_list
+  AST: Node("var_decl_list", [var_decl_node, var_decl_list_node])
+  Captures: Multiple variable declarations
+  Children: 2 (linked list structure)
+
+Rule 7: var_decl -> id_list COLON IDENTIFIER SEMICOLON
+  AST: Node("var_decl", id_list_node)
+  Captures: Variables and their type
+  Type stored: IDENTIFIER value (e.g., "INTEGER")
+
+Rule 8: id_list -> IDENTIFIER
+  AST: Node("id", IDENTIFIER_value)
+  Captures: Single variable name
+  Leaf node with identifier value
+
+Rule 9: id_list -> IDENTIFIER COMMA id_list
+  AST: Node("id_list", [id_node, id_list_node])
+  Captures: Multiple variables in comma-separated list
+  Children: 2 (linked list structure)
+
+Rule 10: compound_stmt -> BEGIN_KW stmt_list END_KW
+  AST: Node("compound_stmt", stmt_list_node)
+  Captures: Entire statement block
+  Children: 1 (the statement list)
+
+Rule 11: stmt_list -> stmt
+  AST: Return stmt node directly
+  Captures: Single statement
+  Children: 1
+
+Rule 12: stmt_list -> stmt SEMICOLON stmt_list
+  AST: Node("stmt_list", [stmt_node, stmt_list_node])
+  Captures: Multiple semicolon-separated statements
+  Children: 2 (linked list structure)
+
+Rule 13: stmt -> IDENTIFIER ASSIGN expr
+  AST: Node(":=", [id_node, expr_node])
+  Captures: Assignment statement
+  Operator: ":=" (assignment)
+  Children: 2 (variable + expression)
+
+Rule 14: stmt -> IF expr THEN stmt
+  AST: Node("if", [expr_node, stmt_node])
+  Captures: Simple if statement (no else)
+  Children: 2 (condition + statement)
+
+Rule 15: stmt -> IF expr THEN stmt ELSE stmt
+  AST: Node("if-else", [expr_node, then_stmt_node, else_stmt_node])
+  Captures: Complete if-else structure
+  Children: 3 (condition + then-statement + else-statement)
+
+Rule 16: stmt -> WHILE expr DO stmt
+  AST: Node("while", [expr_node, stmt_node])
+  Captures: While loop structure
+  Children: 2 (condition + loop body)
+
+Rule 17: stmt -> compound_stmt
+  AST: Return compound_stmt node directly
+  Captures: Nested compound statement
+  Children: (depends on nested block)
+
+Rules 18-24: expr -> expr OPERATOR rel_expr (comparison operators)
+  Operators: =, <>, <, >, <=, >=, =
+  AST: Node(OPERATOR, [expr_node, rel_expr_node])
+  Captures: Binary comparison operation
+  Children: 2 (left + right operands)
+
+Rule 27: rel_expr -> term
+  AST: Return term node directly
+  Captures: Single term (propagate upward)
+  Children: 1
+
+Rules 25-26: rel_expr -> rel_expr OPERATOR term (additive operators)
+  Operators: +, -
+  AST: Node(OPERATOR, [rel_expr_node, term_node])
+  Captures: Binary addition/subtraction
+  Children: 2 (left + right operands)
+
+Rule 30: term -> factor
+  AST: Return factor node directly
+  Captures: Single factor (propagate upward)
+  Children: 1
+
+Rules 28-29: term -> term OPERATOR factor (multiplicative operators)
+  Operators: *, /
+  AST: Node(OPERATOR, [term_node, factor_node])
+  Captures: Binary multiplication/division
+  Children: 2 (left + right operands)
+
+Rules 31-33: factor -> PRIMARY expressions
+  - factor -> constant (integer literal)
+    AST: Node("const", value)
+    Leaf node with constant value
+
+  - factor -> IDENTIFIER
+    AST: Node("id", IDENTIFIER_name)
+    Leaf node with variable name
+
+  - factor -> LPAREN expr RPAREN
+    AST: Return expr node directly (parentheses have no AST representation)
+    Children: Expression inside parentheses
+
+REVERSE TREE TRAVERSAL (POST-ORDER)
+
+The reverse derivation tree is displayed using post-order traversal:
+
+  1. Recursively print left subtree (left child)
+  2. Recursively print right subtree (right child)
+  3. Print current node
+
+Example for expression: a + b * c
+
+  AST Structure (respecting precedence * > +):
+         +
+        / \
+       a   *
+          / \
+         b   c
+
+  Post-order (Reverse) Traversal:
+    1. Process left subtree of +: Print "a" (leaf)
+    2. Process right subtree of +:
+       - Left subtree of *: Print "b" (leaf)
+       - Right subtree of *: Print "c" (leaf)
+       - Print "*" (operator)
+    3. Print "+" (operator)
+
+  Output sequence: a, b, c, *, +
+
+WHY POST-ORDER FOR REVERSE TREES?
+
+Post-order traversal is ideal for:
+  • Evaluating expressions (bottom-up computation)
+  • Postfix notation (Reverse Polish Notation)
+  • Compiler code generation (generate code for dependencies first)
+  • Tree deletion (delete children before parent in memory)
+
+TREE STATISTICS CALCULATION
+
+For any AST node, we calculate:
+
+  1. Total node count: Sum of all nodes in tree
+     Formula: 1 + count(left_child) + count(right_child)
+
+  2. Tree height: Maximum distance from root to any leaf
+     Formula: 1 + max(height(left_child), height(right_child))
+     Leaf nodes have height = 1
+
+  3. Leaf nodes: Terminal symbols (variables, constants)
+     Identified: nodes with no children
+
+  4. Internal nodes: Non-terminal nodes with children
+     Formula: total_nodes - leaf_nodes
+
+EXAMPLE CALCULATION
+
+For program: x := 10 + 5
+
+  AST:
+        :=
+       /  \
+      x    +
+          / \
+         10  5
+
+  Calculations:
+    - Total nodes: 5 (x, 10, +, 5, :=)
+    - Height: 3 (depth 0: :=, depth 1: x and +, depth 2: 10 and 5)
+    - Leaf nodes: 3 (x, 10, 5)
+    - Internal nodes: 2 (:=, +)
+
+IMPLEMENTATION IN C
+
+AST Node Structure (from ast.h):
+
+  struct Node {
+      char *value;           /* Token value or operator */
+      struct Node *left;     /* Left child */
+      struct Node *right;    /* Right child */
+      char *type;            /* Node type: "id", "const", "op", etc. */
+  };
+
+Key Functions (from ast.c):
+
+  Node* createNode(char *value, Node *left, Node *right)
+    - Allocates new AST node
+    - Sets children pointers
+    - Returns pointer to new node
+
+  void printReverse(Node *node)
+    - Post-order traversal
+    - Prints left subtree
+    - Prints right subtree
+    - Prints current node value
+
+  int countNodes(Node *node)
+    - Recursively counts all nodes
+    - Base case: NULL means 0 nodes
+    - Recursive: 1 + count(left) + count(right)
+
+  int treeHeight(Node *node)
+    - Returns maximum depth
+    - Base case: NULL means height 0
+    - Recursive: 1 + max(height(left), height(right))
+
+  int countLeafNodes(Node *node)
+    - Counts nodes with no children
+    - Base case: leaf if both children NULL
+    - Recursive: count(left) + count(right)
+
+GRAMMAR PROPERTIES ENABLING REVERSE TREES
+
+1. Stratified Structure:
+   Grammar levels (expr > rel_expr > term > factor) allow
+   precedence to be captured in tree structure
+
+2. Binary Operations:
+   Most rules are binary (operator with two operands),
+   making binary trees ideal representation
+
+3. Left/Right Association:
+   Rules like: expr -> expr PLUS rel_expr
+   Create left-associative trees for same-precedence operators
+
+4. Terminal vs Non-terminal Distinction:
+   Terminals (variables, constants) become leaf nodes
+   Non-terminals (operators) become internal nodes
+
+================================================================================
